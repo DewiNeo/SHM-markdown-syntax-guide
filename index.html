@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>index.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<link rel="stylesheet" href="./style.css">
+<h1 id="山海图-markdown-语法文档说明"><strong>山海图 Markdown 语法文档说明</strong></h1>
+<p>本文档包含了预期在山海图后台系统中支持的 Markdown 语法。</p>
+<p>通过支持 Markdown 语法，用户能够更方便地编写和维护内容，同时提升内容展示的一致性和可读性。</p>
+<p>以下示例展示了用户在创建内容时可能使用的各种格式化功能。</p>
+<p>作为参考，期望的编辑体验可参照以下 Markdown 编辑器：</p>
+<ul>
+<li><a href="https://stackedit.io/app#">StackEdit 编辑器</a></li>
+<li><a href="https://markdown.com.cn/editor/">Markdown 在线编辑器</a></li>
+</ul>
+<p>以下章节将介绍 Markdown 语法及其对应的预期显示效果。</p>
+<h2 id="标题"><strong>标题</strong></h2>
+<p>在文字前面加上开好 <code>#</code>，即可设置为标题格式。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>标题等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#</code></td>
+<td>一级标题</td>
+</tr>
+<tr>
+<td><code>##</code></td>
+<td>二级标题</td>
+</tr>
+<tr>
+<td><code>###</code></td>
+<td>三级标题</td>
+</tr>
+<tr>
+<td><code>#####</code></td>
+<td>四级标题</td>
+</tr>
+<tr>
+<td><code>######</code></td>
+<td>五级标题</td>
+</tr>
+<tr>
+<td><code>#######</code></td>
+<td>六级标题</td>
+</tr>
+</tbody>
+</table>
+<h2 id="段落"><strong>段落</strong></h2>
+<p>在 Markdown 中，段落是默认文本格式。直接输入内容，就会生成段落。想要分出多个段落，在内容之间空一行就行。如果只想在同一段里换行，在行末尾打上两个空格即可。</p>
+<h2 id="粗体--斜体"><strong>粗体 / 斜体</strong></h2>
+<p>用 <code>*</code> 或 <code>_</code> 包裹文字，就能设置格式。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>粗体 / 斜体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>* *</code></td>
+<td><em>斜体</em></td>
+</tr>
+<tr>
+<td><code>** **</code></td>
+<td><strong>粗体</strong></td>
+</tr>
+<tr>
+<td><code>*** ***</code></td>
+<td><em><strong>斜体 &amp; 粗体</strong></em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="列表"><strong>列表</strong></h2>
+<p>Markdown 包含两种列表：有序列表和无序列表。
+无序列表：在每一项前添加 <code>-</code>、<code>*</code> 或 <code>+</code>。
+有序列表：在每一项前加上数字和英文句号 <code>.</code>，数字顺序不影响最终显示效果。</p>
+<p>符号或数字后面必须空一格。
+还可以制作嵌套列表，用四个空格或制表键缩进即可。</p>
+<p>使用 * 制作无序列表</p>
+<ul>
+<li>无序列表项 1</li>
+<li>无序列表项 2</li>
+</ul>
+<p>使用 数字. 制作有序列表</p>
+<ol>
+<li>
+<p>有序列表项 1</p>
+</li>
+<li>
+<p>有序列表项 2</p>
+</li>
+<li>
+<p>有序列表项 3<br>
+嵌套无序列表<br>
+（1） 嵌套项 x<br>
+（2） 嵌套项 y<br>
+（3） 嵌套项 y</p>
+<p>嵌套有序列表</p>
+<ol>
+<li>嵌套项 1</li>
+<li>嵌套项 2</li>
+</ol>
+</li>
+</ol>
+<h2 id="超链接">超链接</h2>
+<p>先用方括号 <code>[]</code> 放入显示文字，再用圆括号放入网址，就能创建，也支持相对链接</p>
+<p>部分 Markdown 格式里，直接粘贴网址会自动转为链接，也可以使用<code>&lt;&gt;</code> 包裹网址生成链接。</p>
+<table>
+<thead>
+<tr>
+<th>符号写法</th>
+<th>效果示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[文字](网址)</code></td>
+<td><a href="https://www.markdownguide.org/">Markdown Guide</a></td>
+</tr>
+<tr>
+<td><code>&lt;网址&gt;</code></td>
+<td><a href="https://www.markdownguide.org/">https://www.markdownguide.org/</a></td>
+</tr>
+<tr>
+<td>直接粘贴网址</td>
+<td>https://www.markdownguide.org/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="图片">图片</h2>
+<p>插入图片的格式和超链接基本一致，同样使用方括号和圆括号。区别是要在方括号前面加上 <code>!</code>。也可以使用 HTML 的 <img> 标签，它更加灵活，因为它可以让你控制图片的大小和样式。
+示例</p>
+<pre class="hljs"><code><div>    ![图片名](图片地址)
+    或
+    &lt;img src=&quot;图片地址&quot; width=&quot;用来设置图片宽度&quot; style=&quot;用来添加各种格式&quot;&gt;
+</div></code></pre>
+<p><img src="https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png" alt="Markdown Logo #medium"></p>
+<img src="https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png" width="200">
+<h2 id="表格"><strong>表格</strong></h2>
+<p>表格用法相对复杂。用 <code>|</code> 分隔不同列，每一行的开头和结尾都要加上 <code>|</code>。</p>
+<p>表头下方需要添加分隔行，每一列至少写三个 <code>-</code>。搭配 <code>:</code> 可以设置文字对齐方式：</p>
+<ul>
+<li>
+<p>短横线左侧加 <code>:</code> → 左对齐</p>
+</li>
+<li>
+<p>短横线右侧加 <code>:</code> → 右对齐</p>
+</li>
+<li>
+<p>短横线两侧都加 <code>:</code> → 居中对齐</p>
+</li>
+</ul>
+<p>示例：</p>
+<ol>
+<li>
+<p>无对齐效果的表格</p>
+<table>
+<thead>
+<tr>
+<th>Col 1</th>
+<th>Col 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This</td>
+<td>is</td>
+</tr>
+<tr>
+<td>an</td>
+<td>example</td>
+</tr>
+<tr>
+<td>table</td>
+<td>with</td>
+</tr>
+<tr>
+<td>two</td>
+<td>columns</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>设置对齐效果的表格</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Right</th>
+<th style="text-align:center">Center</th>
+<th style="text-align:left">Left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">---:</td>
+<td style="text-align:center">:---:</td>
+<td style="text-align:left">:---</td>
+</tr>
+<tr>
+<td style="text-align:right">R</td>
+<td style="text-align:center">C</td>
+<td style="text-align:left">L</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<blockquote>
+<p>⚠️ 注意：<br>
+编写时表格不整齐也没关系。只要 <code>|</code> 和 <code>-</code> 的写法正确，渲染后就会自动规整对齐。</p>
+</blockquote>
+<h2 id="特殊标题"><strong>特殊标题</strong></h2>
+<p>可以使用符号也可以 HTML 代码。</p>
+<p>HTML 代码示例：</p>
+<pre class="hljs"><code><div>&lt;div style=&quot;background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;&quot;&gt;
+    &lt;span style=&quot;font-size: 1.1em;&quot;&gt;🔗&lt;/span&gt; &lt;strong style=&quot;color: #1a1a1a; font-size: 1.1em;&quot;&gt;配套服务&lt;/strong&gt;&lt;span style=&quot;color: #4a4a4a; font-size: 0.95em;&quot;&gt;/Supporting service&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;&quot;&gt;
+    &lt;strong style=&quot;color: #1a1a1a; font-size: 1.1em; font-weight: 900;&quot;&gt;基础信息&lt;/strong&gt;&lt;span style=&quot;color: #4a4a4a; font-size: 0.95em;&quot;&gt; / Basic information&lt;/span&gt;
+&lt;/div&gt;
+</div></code></pre>
+<p>会显示</p>
+<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;">
+    <span style="font-size: 1.1em;">🔗</span> <strong style="color: #1a1a1a; font-size: 1.1em;">配套服务</strong><span style="color: #4a4a4a; font-size: 0.95em;">/Supporting service</span>
+</div>
+<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
+    <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
+</div>
+<p>符号示例：</p>
+<pre class="hljs"><code><div>### **基础信息** / Basic Information
+
+### **基础信息** / &lt;small&gt;Basic information&lt;/small&gt;
+
+需要加 CSS 在代码项目里面。
+例如：
+文件名称：style.css
+里面内容：
+h3{
+    background-color: #d7dff4;
+    color:black;
+    display: flex; 
+    align-items: center; 
+    padding: 10px 0px 6px 12px; 
+    border-radius: 6px 6px 0px 0px;
+    box-sizing: border-box;
+}
+在markdown文件里（就是 文件名.md）需要加上 
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;&gt;
+</div></code></pre>
+<p>会显示</p>
+<h3 id="基础信息--basic-information"><strong>基础信息</strong> / Basic Information</h3>
+<h3 id="基础信息--basic-information-1"><strong>基础信息</strong> / <small>Basic information</small></h3>
+<h2 id="分割线">分割线</h2>
+<p>在单独一行输入三个及以上 <code>-</code>、<code>_</code> 或 <code>*</code>，就能生成分割线。记得在文字和分割线之间空一行</p>
+<pre><code>示例
+
+***
+---
+___
+</code></pre>
+<p>这是使用三个 <code>-</code> 的分割线</p>
+<hr>
+<p>这是使用三个 <code>_</code> 的分割线</p>
+<hr>
+<p>这是使用三个 <code>*</code> 的分割线</p>
+<hr>
+<h2 id="复选框">复选框</h2>
+<p>制作待办清单是，在每一项前方添加 <code>- [ ]</code> 或 <code>- [x]</code></p>
+<ul>
+<li><code>- [ ]</code> 代表未勾选的复选框</li>
+<li><code>- [x]</code> 代表已勾选的复选框</li>
+</ul>
+<p>示例</p>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">未勾选 <code>- [ ]</code></label></li>
+<li><input type="checkbox" id="checkbox1" checked="true"><label for="checkbox1">已勾选 <code>- [x]</code></label></li>
+</ul>
+<h2 id="引用文本">引用文本</h2>
+<p>引用用来摘抄内容。在文字前加上 <code>&gt;</code> 即可生成引用。叠加多个 <code>&gt;</code>，还能实现嵌套引用。 characters.</p>
+<blockquote>
+<p>哈喽， 这里是引用内容</p>
+<blockquote>
+<p>哈喽，这里是嵌套引用</p>
+</blockquote>
+</blockquote>
+<h2 id="行内代码">行内代码</h2>
+<p>用来把文字显示代码格式，用单个反引号 <code>`</code> 包裹内容即可。<br>
+示例:<br>
+<code>你好，我是行内代码</code></p>
+<h2 id="代码块">代码块</h2>
+<p>用法和行内代码类似，区别是使用三个反引号 <code>`</code>，也可以输入四个空格。<br>
+示例：</p>
+<pre class="hljs"><code><div>大家好,
+   我是代码块, 您可以使用我编写代码
+</div></code></pre>
+<h2 id="高亮--删除线">高亮 / 删除线</h2>
+<p>用两个 <code>~</code> 包裹文字，就能添加删除线。用两个 <code>=</code> 包裹文字，就能设置高亮。</p>
+<blockquote>
+<p>⚠️ 注意：<br>
+目前很多平台支持用 <code>==</code> 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 <code>&lt;mark&gt;&lt;/mark&gt;</code> 来实现高亮效果。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>符号 / 标签</th>
+<th>高亮 / 删除线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~~ ~~</code></td>
+<td><s>删除线</s></td>
+</tr>
+<tr>
+<td><code>&lt;mark&gt;&lt;/mark&gt;</code></td>
+<td><mark>高亮</mark></td>
+</tr>
+</tbody>
+</table>
+<h2 id="上标--下标">上标 / 下标</h2>
+<p>用 <code>^</code> 包裹文字可设置上标，用 <code>~</code> 包裹文字可设置下标。</p>
+<blockquote>
+<p>⚠️ 注意.<br>
+这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。<br>
+上标: <code>&lt;sup&gt;&lt;/sup&gt;</code><br>
+下标: <code>&lt;sub&gt;&lt;/sub&gt;</code></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>符号 / 标签</th>
+<th>上标 / 下标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;sup&gt;&lt;/sup&gt;</code></td>
+<td>X<sup>上标</sup></td>
+</tr>
+<tr>
+<td><code>&lt;sub&gt;&lt;/sub&gt;</code></td>
+<td>X<sub>下标</sub></td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>
