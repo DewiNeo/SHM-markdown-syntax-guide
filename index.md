@@ -94,6 +94,27 @@ Markdown 包含两种列表：有序列表和无序列表。
     ![图片名](图片地址)
     或
     <img src="图片地址" width="用来设置图片宽度" style="用来添加各种格式">
+
+    当要设置图片宽度那必须要使用CSS来实现。例如：  
+    文件名称：style.css
+    文件内容：    
+    img[alt*="#small"] {
+        width: 200px;
+        height: auto;
+    }
+
+    img[alt*="#medium"] {
+        width: 450px;
+        height: auto;
+    }
+
+    img[alt*="#large"] {
+        width: 800px;
+        height: auto;
+    }
+
+    Markdown 语法：
+    ![图片名 #'small/medium/large'](图片地址)
 ```
 ![Markdown Logo #medium](https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png)
 
@@ -139,19 +160,11 @@ Markdown 包含两种列表：有序列表和无序列表。
 
 HTML 代码示例：
 ```
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;">
-    <span style="font-size: 1.1em;">🔗</span> <strong style="color: #1a1a1a; font-size: 1.1em;">配套服务</strong><span style="color: #4a4a4a; font-size: 0.95em;">/Supporting service</span>
-</div>
-
 <div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
     <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
 </div>
 ```
 会显示
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;">
-    <span style="font-size: 1.1em;">🔗</span> <strong style="color: #1a1a1a; font-size: 1.1em;">配套服务</strong><span style="color: #4a4a4a; font-size: 0.95em;">/Supporting service</span>
-</div>
-
 <div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
     <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
 </div>
@@ -207,63 +220,32 @@ ___
 ***
 
 
-## 复选框
-
-制作待办清单是，在每一项前方添加 `- [ ]` 或 `- [x]` 
-- `- [ ]` 代表未勾选的复选框
-- `- [x]` 代表已勾选的复选框
-  
-示例
-- [ ] 未勾选 `- [ ]`
-- [x] 已勾选 `- [x]`
-
-
 ## 引用文本
 
-引用用来摘抄内容。在文字前加上 `>` 即可生成引用。叠加多个 `>`，还能实现嵌套引用。 characters.
-> 哈喽， 这里是引用内容
+引用用来摘抄内容。在文字前加上 `>` 即可生成引用。叠加多个 `>`，还能实现嵌套引用。
+> ⚠️**注意**， 这里是引用内容
 >
 >> 哈喽，这里是嵌套引用
 
-
-## 行内代码
-
-用来把文字显示代码格式，用单个反引号 `` ` `` 包裹内容即可。   
-示例:  
-`你好，我是行内代码`
-
-
-## 代码块
-
-用法和行内代码类似，区别是使用三个反引号 `` ` ``，也可以输入四个空格。   
-示例：
-```
-大家好,
-   我是代码块, 您可以使用我编写代码
-``` 
     
 
-## 高亮 / 删除线 
+## 高亮
 
-用两个 `~` 包裹文字，就能添加删除线。用两个 `=` 包裹文字，就能设置高亮。
-
->⚠️ 注意：   
->目前很多平台支持用 `==` 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 `<mark></mark>` 来实现高亮效果。
+用两个 `=` 包裹文字，就能设置高亮。  
+目前很多平台支持用 `==` 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 `<mark></mark>` 来实现高亮效果。
 
 |符号 / 标签      |高亮 / 删除线     |
 |----------------|------------------|
-|`~~ ~~`         |~~删除线~~        |
 |`<mark></mark>` |<mark>高亮</mark> |
 
 
 ## 上标 / 下标
 
-用 `^` 包裹文字可设置上标，用 `~` 包裹文字可设置下标。
-
->⚠️ 注意.  
->这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。  
-> 上标: `<sup></sup>`  
-> 下标: `<sub></sub>`  
+用 `^` 包裹文字可设置上标，用 `~` 包裹文字可设置下标。  
+⚠️ 注意.  
+这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。  
+ 上标: `<sup></sup>`  
+ 下标: `<sub></sub>`  
 
 |符号 / 标签      |上标 / 下标             |
 |----------------|------------------------|

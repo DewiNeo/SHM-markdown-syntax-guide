@@ -581,18 +581,11 @@ code {
 <h2 id="特殊标题"><strong>特殊标题</strong></h2>
 <p>可以使用符号也可以 HTML 代码。</p>
 <p>HTML 代码示例：</p>
-<pre class="hljs"><code><div>&lt;div style=&quot;background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;&quot;&gt;
-    &lt;span style=&quot;font-size: 1.1em;&quot;&gt;🔗&lt;/span&gt; &lt;strong style=&quot;color: #1a1a1a; font-size: 1.1em;&quot;&gt;配套服务&lt;/strong&gt;&lt;span style=&quot;color: #4a4a4a; font-size: 0.95em;&quot;&gt;/Supporting service&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;div style=&quot;background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;&quot;&gt;
+<pre class="hljs"><code><div>&lt;div style=&quot;background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;&quot;&gt;
     &lt;strong style=&quot;color: #1a1a1a; font-size: 1.1em; font-weight: 900;&quot;&gt;基础信息&lt;/strong&gt;&lt;span style=&quot;color: #4a4a4a; font-size: 0.95em;&quot;&gt; / Basic information&lt;/span&gt;
 &lt;/div&gt;
 </div></code></pre>
 <p>会显示</p>
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; margin-top: 15px; margin-bottom: 20px;">
-    <span style="font-size: 1.1em;">🔗</span> <strong style="color: #1a1a1a; font-size: 1.1em;">配套服务</strong><span style="color: #4a4a4a; font-size: 0.95em;">/Supporting service</span>
-</div>
 <div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
     <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
 </div>
@@ -634,41 +627,17 @@ ___
 <hr>
 <p>这是使用三个 <code>*</code> 的分割线</p>
 <hr>
-<h2 id="复选框">复选框</h2>
-<p>制作待办清单是，在每一项前方添加 <code>- [ ]</code> 或 <code>- [x]</code></p>
-<ul>
-<li><code>- [ ]</code> 代表未勾选的复选框</li>
-<li><code>- [x]</code> 代表已勾选的复选框</li>
-</ul>
-<p>示例</p>
-<ul>
-<li><input type="checkbox" id="checkbox0"><label for="checkbox0">未勾选 <code>- [ ]</code></label></li>
-<li><input type="checkbox" id="checkbox1" checked="true"><label for="checkbox1">已勾选 <code>- [x]</code></label></li>
-</ul>
 <h2 id="引用文本">引用文本</h2>
-<p>引用用来摘抄内容。在文字前加上 <code>&gt;</code> 即可生成引用。叠加多个 <code>&gt;</code>，还能实现嵌套引用。 characters.</p>
+<p>引用用来摘抄内容。在文字前加上 <code>&gt;</code> 即可生成引用。叠加多个 <code>&gt;</code>，还能实现嵌套引用。</p>
 <blockquote>
-<p>哈喽， 这里是引用内容</p>
+<p>⚠️<strong>注意</strong>， 这里是引用内容</p>
 <blockquote>
 <p>哈喽，这里是嵌套引用</p>
 </blockquote>
 </blockquote>
-<h2 id="行内代码">行内代码</h2>
-<p>用来把文字显示代码格式，用单个反引号 <code>`</code> 包裹内容即可。<br>
-示例:<br>
-<code>你好，我是行内代码</code></p>
-<h2 id="代码块">代码块</h2>
-<p>用法和行内代码类似，区别是使用三个反引号 <code>`</code>，也可以输入四个空格。<br>
-示例：</p>
-<pre class="hljs"><code><div>大家好,
-   我是代码块, 您可以使用我编写代码
-</div></code></pre>
-<h2 id="高亮--删除线">高亮 / 删除线</h2>
-<p>用两个 <code>~</code> 包裹文字，就能添加删除线。用两个 <code>=</code> 包裹文字，就能设置高亮。</p>
-<blockquote>
-<p>⚠️ 注意：<br>
+<h2 id="高亮">高亮</h2>
+<p>用两个 <code>=</code> 包裹文字，就能设置高亮。<br>
 目前很多平台支持用 <code>==</code> 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 <code>&lt;mark&gt;&lt;/mark&gt;</code> 来实现高亮效果。</p>
-</blockquote>
 <table>
 <thead>
 <tr>
@@ -678,23 +647,17 @@ ___
 </thead>
 <tbody>
 <tr>
-<td><code>~~ ~~</code></td>
-<td><s>删除线</s></td>
-</tr>
-<tr>
 <td><code>&lt;mark&gt;&lt;/mark&gt;</code></td>
 <td><mark>高亮</mark></td>
 </tr>
 </tbody>
 </table>
 <h2 id="上标--下标">上标 / 下标</h2>
-<p>用 <code>^</code> 包裹文字可设置上标，用 <code>~</code> 包裹文字可设置下标。</p>
-<blockquote>
-<p>⚠️ 注意.<br>
+<p>用 <code>^</code> 包裹文字可设置上标，用 <code>~</code> 包裹文字可设置下标。<br>
+⚠️ 注意.<br>
 这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。<br>
 上标: <code>&lt;sup&gt;&lt;/sup&gt;</code><br>
 下标: <code>&lt;sub&gt;&lt;/sub&gt;</code></p>
-</blockquote>
 <table>
 <thead>
 <tr>
