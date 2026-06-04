@@ -38,7 +38,7 @@
 
 ## **粗体 / 斜体**  
 
-用 `*` 或 `_` 包裹文字，就能设置格式。  
+用 `*` 包裹文字，就能设置格式。  
 
 |符号       | 粗体 / 斜体      |
 |----------|------------------|
@@ -83,7 +83,6 @@ Markdown 包含两种列表：有序列表和无序列表。
 |----------------|------------------------------|
 |`[文字](网址)`   |[Markdown Guide](https://www.markdownguide.org/)|
 |`<网址>`        |<https://www.markdownguide.org/>|
-|直接粘贴网址     |https://www.markdownguide.org/  |
 
 
 ## 图片
@@ -165,7 +164,7 @@ HTML 代码示例：
 </div>
 ```
 会显示
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
+<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; display: flex; width: 50%">
     <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
 </div>
 
@@ -231,8 +230,7 @@ ___
 
 ## 高亮
 
-用两个 `=` 包裹文字，就能设置高亮。  
-目前很多平台支持用 `==` 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 `<mark></mark>` 来实现高亮效果。
+用两个 `=` 包裹文字，就能设置高亮。目前很多平台支持用 `==` 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 `<mark></mark>` 来实现高亮效果。
 
 |符号 / 标签      |高亮 / 删除线     |
 |----------------|------------------|
@@ -241,9 +239,7 @@ ___
 
 ## 上标 / 下标
 
-用 `^` 包裹文字可设置上标，用 `~` 包裹文字可设置下标。  
-⚠️ 注意.  
-这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。  
+用 `^` 包裹文字可设置上标，用 `~` 包裹文字可设置下标。这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。  
  上标: `<sup></sup>`  
  下标: `<sub></sub>`  
 

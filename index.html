@@ -415,7 +415,7 @@ code {
 <h2 id="段落"><strong>段落</strong></h2>
 <p>在 Markdown 中，段落是默认文本格式。直接输入内容，就会生成段落。想要分出多个段落，在内容之间空一行就行。如果只想在同一段里换行，在行末尾打上两个空格即可。</p>
 <h2 id="粗体--斜体"><strong>粗体 / 斜体</strong></h2>
-<p>用 <code>*</code> 或 <code>_</code> 包裹文字，就能设置格式。</p>
+<p>用 <code>*</code> 包裹文字，就能设置格式。</p>
 <table>
 <thead>
 <tr>
@@ -489,10 +489,6 @@ code {
 <td><code>&lt;网址&gt;</code></td>
 <td><a href="https://www.markdownguide.org/">https://www.markdownguide.org/</a></td>
 </tr>
-<tr>
-<td>直接粘贴网址</td>
-<td>https://www.markdownguide.org/</td>
-</tr>
 </tbody>
 </table>
 <h2 id="图片">图片</h2>
@@ -501,6 +497,27 @@ code {
 <pre class="hljs"><code><div>    ![图片名](图片地址)
     或
     &lt;img src=&quot;图片地址&quot; width=&quot;用来设置图片宽度&quot; style=&quot;用来添加各种格式&quot;&gt;
+
+    当要设置图片宽度那必须要使用CSS来实现。例如：  
+    文件名称：style.css
+    文件内容：    
+    img[alt*=&quot;#small&quot;] {
+        width: 200px;
+        height: auto;
+    }
+
+    img[alt*=&quot;#medium&quot;] {
+        width: 450px;
+        height: auto;
+    }
+
+    img[alt*=&quot;#large&quot;] {
+        width: 800px;
+        height: auto;
+    }
+
+    Markdown 语法：
+    ![图片名 #'small/medium/large'](图片地址)
 </div></code></pre>
 <p><img src="https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png" alt="Markdown Logo #medium"></p>
 <img src="https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png" width="200">
@@ -586,7 +603,7 @@ code {
 &lt;/div&gt;
 </div></code></pre>
 <p>会显示</p>
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
+<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; display: flex; width: 50%">
     <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
 </div>
 <p>符号示例：</p>
@@ -636,8 +653,7 @@ ___
 </blockquote>
 </blockquote>
 <h2 id="高亮">高亮</h2>
-<p>用两个 <code>=</code> 包裹文字，就能设置高亮。<br>
-目前很多平台支持用 <code>==</code> 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 <code>&lt;mark&gt;&lt;/mark&gt;</code> 来实现高亮效果。</p>
+<p>用两个 <code>=</code> 包裹文字，就能设置高亮。目前很多平台支持用 <code>==</code> 实现高亮， 但部分平台不兼容。例如 GitHub 不支持该写发 这时可以使用 HTML 标签 <code>&lt;mark&gt;&lt;/mark&gt;</code> 来实现高亮效果。</p>
 <table>
 <thead>
 <tr>
@@ -653,9 +669,7 @@ ___
 </tbody>
 </table>
 <h2 id="上标--下标">上标 / 下标</h2>
-<p>用 <code>^</code> 包裹文字可设置上标，用 <code>~</code> 包裹文字可设置下标。<br>
-⚠️ 注意.<br>
-这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。<br>
+<p>用 <code>^</code> 包裹文字可设置上标，用 <code>~</code> 包裹文字可设置下标。这类符号在 Github 标准 Markdown中无法使用，可改用 HTML 标签实现。<br>
 上标: <code>&lt;sup&gt;&lt;/sup&gt;</code><br>
 下标: <code>&lt;sub&gt;&lt;/sub&gt;</code></p>
 <table>
