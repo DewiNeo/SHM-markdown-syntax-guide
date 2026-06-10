@@ -25,10 +25,7 @@
 |----------|---------|
 |`#`       |一级标题  |
 |`##`      |二级标题  |
-|`###`     |三级标题  |
-|`#####`   |四级标题  |
-|`######`  |五级标题  |
-|`#######` |六级标题  |  
+|`###`     |三级标题  |  
 
 
 ## **段落**
@@ -40,27 +37,27 @@
 
 用星号 `*` 包裹文字，就能设置格式。  
 
-|符号       | 粗体 / 斜体      |
-|----------|------------------|
-|`* *`       |*斜体*           |
-|`** **`     |**粗体**         |
-|`*** ***`   |***斜体 & 粗体***| 
+|符号               |粗体 / 斜体      |
+|-------------------|----------------|
+|`*斜体*`           |*斜体*           |
+|`**粗体**`         |**粗体**         |
+|`***斜体 & 粗体***`|***斜体 & 粗体*** | 
 
 
 ## **列表**
 
 Markdown 包含两种列表：有序列表和无序列表。
-无序列表：在每一项前添加 减号`-`、星号`*` 或 加号`+`。
+无序列表：在每一项前添加减号`-`。
 有序列表：在每一项前加上数字和英文句号 `.`，数字顺序不影响最终显示效果。
 
 符号或数字后面必须空一格。
 还可以制作嵌套列表，用四个空格或制表键缩进即可。
 
-使用减号 - 制作无序列表
+使用减号 `-` 制作无序列表
 * 无序列表项 1
 * 无序列表项 2
 
-使用 数字. 制作有序列表
+使用 `数字.` 制作有序列表
 1. 有序列表项 1
 2. 有序列表项 2
 3. 有序列表项 3  
@@ -76,7 +73,7 @@ Markdown 包含两种列表：有序列表和无序列表。
 
 ## 超链接
 
-先用方括号 `[]` 放入显示文字，再用圆括号 `( )` 放入网址，就能创建，也支持相对链接
+先用方括号 `[ ]` 放入显示文字，再用圆括号 `( )` 放入网址，就能创建，也支持相对链接
 
 部分 Markdown 格式里，直接粘贴网址会自动转为链接，也可以使用尖括号 `<>` 包裹网址生成链接。
 |符号写法         |效果示例                         |
@@ -92,28 +89,9 @@ Markdown 包含两种列表：有序列表和无序列表。
 ```
     ![图片名](图片地址)
     或
-    <img src="图片地址" width="用来设置图片宽度" style="用来添加各种格式">
-
-    当要设置图片宽度那必须要使用CSS来实现。例如：  
-    文件名称：style.css
-    文件内容：    
-    img[alt*="#small"] {
-        width: 200px;
-        height: auto;
-    }
-
-    img[alt*="#medium"] {
-        width: 450px;
-        height: auto;
-    }
-
-    img[alt*="#large"] {
-        width: 800px;
-        height: auto;
-    }
-
-    Markdown 语法：
     ![图片名 #'small/medium/large'](图片地址)
+
+    #small 是一个属性值/attribute value，这需要和开发人员确认属性值的细节才决定在产品信息需要用的属性值。也可以不使用属性值，但例如照片宽度，还有其他格式设置，使用Markdown 是设置不了。
 ```
 ![Markdown Logo #medium](https://cdn.commonmark.org/uploads/default/original/2X/3/366f3614de6996d79a131fdf9b41ed7d65cfe181.png)
 
@@ -157,17 +135,6 @@ Markdown 包含两种列表：有序列表和无序列表。
 
 可以使用符号也可以 HTML 代码。
 
-HTML 代码示例：
-```
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif;">
-    <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
-</div>
-```
-会显示
-<div style="background-color: #e8edfa; padding: 16px 20px; border-radius: 6px; font-family: sans-serif; display: flex; width: 50%">
-    <strong style="color: #1a1a1a; font-size: 1.1em; font-weight: 900;">基础信息</strong><span style="color: #4a4a4a; font-size: 0.95em;"> / Basic information</span>
-</div>
-
 符号示例：
 ```
 ### **基础信息** / Basic Information
@@ -201,22 +168,11 @@ h3{
 在单独一行输入三个及以上 减号`-`、下划线`_` 或 星号`*`，就能生成分割线。记得在文字和分割线之间空一行 
 
     示例
-
-    ***
     ---
-    ___
 
 这是使用三个减号 `-` 的分割线
 
 ---
-
-这是使用三个下划线 `_` 的分割线
-
-___
-
-这是使用三个星号 `*` 的分割线 
-
-***
 
 
 ## 引用文本
